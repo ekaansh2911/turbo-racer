@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turbo Racer</title>
+
+<style>
+body{
+margin:0;
+background:#111;
+color:white;
+font-family:Arial;
+text-align:center;
+}
+
+#game{
+width:360px;
+height:600px;
+background:#444;
+margin:auto;
+position:relative;
+overflow:hidden;
+border:4px solid white;
+}
+
+#player{
+width:60px;
+height:90px;
+background:deepskyblue;
+position:absolute;
+bottom:10px;
+left:150px;
+border-radius:10px;
+}
+
+.enemy{
+width:60px;
+height:90px;
+background:red;
+position:absolute;
+border-radius:10px;
+}
+
+button{
+width:120px;
+height:60px;
+font-size:24px;
+margin:5px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🚗 Turbo Racer</h1>
+
+<h3>Score: <span id="score">0</span></h3>
+
+<div id="game">
+<div id="player"></div>
+</div>
+
+<br>
+
+<button onclick="left()">⬅️</button>
+<button onclick="right()">➡️</button>
+
+<script>
+
+const game = document.getElementById("game");
+const player = document.getElementById("player");
+
+let lane = 1;
+let score = 0;
+
+function laneX(n){
+return [40,150,260][n];
+}
+
+function left(){
+if(lane > 0){
+lane--;
+player.style.left = laneX(lane) + "px";
+}
+}
+
+function right(){
+if(lane < 2){
+lane++;
+player.style.left = laneX(lane) + "px";
+}
+}
+
+function createEnemy
